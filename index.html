@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#081b35">
+
+    <title>Solution — Payment Support, Made Clearer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .hero-title {
+            font-size: clamp(2.35rem, 4.2vw, 4.6rem) !important;
+            line-height: 0.98;
+        }
+
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: clamp(2rem, 9vw, 3.2rem) !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="editorial-shell">
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header">
+
+        <a class="wordmark" href="#" aria-label="Solution home">
+            <span class="brand-mark">S</span>
+            SOLUTION
+        </a>
+
+        <div class="header-meta">
+            <span class="live-dot"></span>
+            FINTECH EXPERIENCE PROJECT
+            <span class="meta-divider"></span>
+            DEMO 01 / 2026
+        </div>
+
+    </header>
+
+    <section class="hero-layout">
+
+        <div class="editorial-copy">
+
+            <p class="eyebrow">
+                <span class="eyebrow-line"></span>
+                THE PAYMENT EXPERIENCE, REIMAGINED
+            </p>
+
+            <h1>
+                <span class="hero-title">PAYMENT</span>
+                <span class="hero-title accent-title">SUPPORT</span>
+            </h1>
+
+            <p class="study-title">
+                A Comparative User<br class="desktop-break">
+                Experience Study
+            </p>
+
+            <p class="hero-description">
+                When a payment goes wrong, clarity should come first.
+                Explore a calmer way to track refunds, understand
+                updates and get support — all in one place.
+            </p>
+
+            <div class="hero-rule"></div>
+
+            <div class="hero-foot">
+
+                <div>
+                    <span class="foot-index">01</span>
+                    <span>TRANSPARENCY</span>
+                </div>
+
+                <div>
+                    <span class="foot-index">02</span>
+                    <span>REASSURANCE</span>
+                </div>
+
+                <div>
+                    <span class="foot-index">03</span>
+                    <span>RESOLUTION</span>
+                </div>
+
+            </div>
+
+            <div class="vertical-note">
+                A BETTER WAY THROUGH THE PENDING
+            </div>
+
+        </div>
+
+        <div class="device-stage">
+
+            <div class="device-caption caption-top">
+                <span>01 — PRODUCT PREVIEW</span>
+                <span>Demo / MOBILE</span>
+            </div>
+
+            <div class="device-glow"></div>
+
+            <div class="phone-frame">
+
+                <div class="phone-side-button side-left"></div>
+                <div class="phone-side-button side-right"></div>
+
+                <div class="phone-screen">
+
+                    <div class="phone-status">
+                        <span id="statusTime">9:41</span>
+                        <span class="status-icons">●●● ▰</span>
+                    </div>
+
+                    <div class="app-shell">
+
+                        <div class="app-topbar">
+
+                            <div class="app-brand">
+                                <span class="app-brand-icon">S</span>
+                                <span>Solution</span>
+                                <small>SUPPORT</small>
+                            </div>
+
+                            <div class="top-actions">
+
+                                <button
+                                    class="icon-button"
+                                    data-go="notifications"
+                                    aria-label="Notifications"
+                                >
+                                    ♧
+                                    <i id="unreadDot"></i>
+                                </button>
+
+                                <button
+                                    class="avatar-button"
+                                    data-go="profile"
+                                >
+                                    X
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="app-viewport" id="appViewport">
+
+                            <!-- HOME PAGE -->
+
+                            <section class="app-page active" id="page-home">
+
+                                <div class="greeting-row">
+
+                                    <div>
+
+                                        <p class="muted tiny">
+                                            MONDAY, NOVEMBER 27
+                                        </p>
+
+                                        <h2>
+                                            Hello,
+                                            <span id="greetingName">XYZ_CUSTOMER</span>
+                                            <span class="wave">✦</span>
+                                        </h2>
+
+                                        <p class="muted">
+                                            Let's make things right.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="summary-grid">
+
+                                    <article class="summary-card navy-card">
+                                        <span class="summary-icon">↗</span>
+                                        <p>Pending refunds</p>
+                                        <strong id="pendingCount">2</strong>
+                                        <small>Need a little more time</small>
+                                    </article>
+
+                                    <article class="summary-card mint-card">
+                                        <span class="summary-icon">✓</span>
+                                        <p>Resolved</p>
+                                        <strong id="resolvedCount">3</strong>
+                                        <small>Successfully completed</small>
+                                    </article>
+
+                                </div>
+
+                                <div class="section-heading">
+
+                                    <div>
+                                        <p class="eyebrow-mini">YOUR ACTIVITY</p>
+                                        <h3>Recent transactions</h3>
+                                    </div>
+
+                                    <button class="text-action" data-go="refunds">
+                                        View all ↗
+                                    </button>
+
+                                </div>
+
+                                <div
+                                    class="transaction-list compact"
+                                    id="recentTransactions"
+                                ></div>
+
+                                <div class="section-heading feature-heading">
+
+                                    <div>
+                                        <p class="eyebrow-mini">HERE TO HELP</p>
+                                        <h3>What do you need?</h3>
+                                    </div>
+
+                                </div>
+
+                                <div class="feature-list">
+
+                                    <button class="feature-card" data-go="refunds">
+                                        <span class="feature-icon blue-icon">↻</span>
+                                        <span>
+                                            <b>Track a refund</b>
+                                            <small>See every step, clearly</small>
+                                        </span>
+                                        <i>→</i>
+                                    </button>
+
+                                    <button class="feature-card" data-go="notifications">
+                                        <span class="feature-icon teal-icon">✉</span>
+                                        <span>
+                                            <b>Apology messages</b>
+                                            <small>Updates written with care</small>
+                                        </span>
+                                        <i>→</i>
+                                    </button>
+
+                                    <button class="feature-card" data-go="tickets">
+                                        <span class="feature-icon violet-icon">＋</span>
+                                        <span>
+                                            <b>Raise a ticket</b>
+                                            <small>Talk to our support team</small>
+                                        </span>
+                                        <i>→</i>
+                                    </button>
+
+                                </div>
+
+                                <div class="demo-note">
+                                    ◈ DEMO ONLY · No real payments or refunds
+                                </div>
+
+                            </section>
+
+                            <!-- REFUNDS PAGE -->
+
+                            <section class="app-page" id="page-refunds">
+
+                                <div class="page-heading">
+                                    <p class="eyebrow-mini">REFUND CENTRE</p>
+                                    <h2>Track a refund</h2>
+                                    <p class="muted">
+                                        A clearer picture of where your money is.
+                                    </p>
+                                </div>
+
+                                <label class="search-box">
+                                    <span>⌕</span>
+                                    <input
+                                        id="transactionSearch"
+                                        type="search"
+                                        placeholder="Search transaction ID or merchant"
+                                    >
+                                </label>
+
+                                <div
+                                    id="refundResults"
+                                    class="transaction-list"
+                                ></div>
+
+                                <div
+                                    class="detail-panel hidden"
+                                    id="refundDetail"
+                                ></div>
+
+                            </section>
+
+                            <!-- NOTIFICATIONS PAGE -->
+
+                            <section class="app-page" id="page-notifications">
+
+                                <div class="page-heading">
+                                    <p class="eyebrow-mini">A NOTE FROM SOLUTION</p>
+                                    <h2>Updates & messages</h2>
+                                    <p class="muted">
+                                        Thoughtful updates, whenever something changes.
+                                    </p>
+                                </div>
+
+                                <div class="notification-toolbar">
+
+                                    <span id="notificationCount">
+                                        Your latest updates
+                                    </span>
+
+                                    <button class="text-action" id="markAllRead">
+                                        Mark all read
+                                    </button>
+
+                                </div>
+
+                                <div
+                                    id="notificationList"
+                                    class="notification-list"
+                                ></div>
+
+                            </section>
+
+                            <!-- TICKETS PAGE -->
+
+                            <section class="app-page" id="page-tickets">
+
+                                <div class="page-heading">
+                                    <p class="eyebrow-mini">WE'RE LISTENING</p>
+                                    <h2>Support tickets</h2>
+                                    <p class="muted">
+                                        Tell us what happened. We'll take it from here.
+                                    </p>
+                                </div>
+
+                                <div class="ticket-form-card">
+
+                                    <h3>Raise a new ticket</h3>
+
+                                    <form id="ticketForm">
+
+                                        <label>
+                                            Transaction ID
+
+                                            <select id="ticketTransaction" required></select>
+                                        </label>
+
+                                        <label>
+                                            Complaint category
+
+                                            <select id="ticketCategory" required>
+                                                <option value="">Choose a category</option>
+                                                <option>Refund Not Received</option>
+                                                <option>Payment Failed</option>
+                                                <option>Amount Debited Twice</option>
+                                                <option>Other</option>
+                                            </select>
+                                        </label>
+
+                                        <label>
+                                            Describe the issue
+
+                                            <textarea
+                                                id="ticketDescription"
+                                                rows="3"
+                                                minlength="10"
+                                                maxlength="500"
+                                                placeholder="Share a few details so we can help..."
+                                                required
+                                            ></textarea>
+                                        </label>
+
+                                        <button class="primary-button" type="submit">
+                                            Submit ticket
+                                            <span>→</span>
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                                <div class="section-heading tickets-heading">
+                                    <div>
+                                        <p class="eyebrow-mini">YOUR REQUESTS</p>
+                                        <h3>My tickets</h3>
+                                    </div>
+                                </div>
+
+                                <div id="ticketList" class="ticket-list"></div>
+
+                            </section>
+
+                            <!-- PROFILE PAGE -->
+
+                            <section class="app-page" id="page-profile">
+
+                                <div class="page-heading">
+                                    <p class="eyebrow-mini">YOUR SPACE</p>
+                                    <h2>Profile</h2>
+                                    <p class="muted">
+                                        A little account housekeeping.
+                                    </p>
+                                </div>
+
+                                <div class="profile-card">
+
+                                    <div class="profile-avatar">X</div>
+
+                                    <div>
+                                        <h3 id="profileName">XYZ_CUSTOMER</h3>
+                                        <p class="muted">Demo customer · India</p>
+                                    </div>
+
+                                </div>
+
+                                <div class="settings-list">
+
+                                    <label class="setting-row">
+                                        Display name
+
+                                        <input
+                                            id="nameInput"
+                                            value="XYZ_CUSTOMER"
+                                            maxlength="24"
+                                        >
+                                    </label>
+
+                                    <div class="setting-row">
+                                        <span>Application</span>
+                                        <b>
+                                            Solution Demo
+                                            <span class="status-pill">LOCAL</span>
+                                        </b>
+                                    </div>
+
+                                    <button class="setting-row admin-toggle" id="adminToggle">
+                                        <span>Demo admin mode</span>
+                                        <b id="adminState">
+                                            Off <span>⌄</span>
+                                        </b>
+                                    </button>
+
+                                </div>
+
+                                <div class="admin-panel hidden" id="adminPanel">
+
+                                    <div class="admin-panel-head">
+
+                                        <div>
+                                            <p class="eyebrow-mini">CONTROL ROOM</p>
+                                            <h3>Demo admin</h3>
+                                        </div>
+
+                                        <span class="admin-badge">ADMIN</span>
+
+                                    </div>
+
+                                    <div class="admin-tabs">
+
+                                        <button class="active" data-admin-tab="transactions">
+                                            Transactions
+                                        </button>
+
+                                        <button data-admin-tab="tickets">
+                                            Tickets
+                                        </button>
+
+                                    </div>
+
+                                    <div id="adminContent"></div>
+
+                                    <button class="reset-button" id="resetData">
+                                        ↺ Reset demo data
+                                    </button>
+
+                                </div>
+
+                                <div class="demo-note">
+                                    Your demo data stays in this browser using LocalStorage.
+                                </div>
+
+                            </section>
+
+                        </div>
+
+                        <nav class="bottom-nav" aria-label="App navigation">
+
+                            <button class="nav-item active" data-go="home">
+                                <span>⌂</span>
+                                <small>Home</small>
+                            </button>
+
+                            <button class="nav-item" data-go="refunds">
+                                <span>↻</span>
+                                <small>Refunds</small>
+                            </button>
+
+                            <button class="nav-item" data-go="notifications">
+                                <span>♧</span>
+                                <small>Updates</small>
+                                <i id="navUnread"></i>
+                            </button>
+
+                            <button class="nav-item" data-go="tickets">
+                                <span>▤</span>
+                                <small>Tickets</small>
+                            </button>
+
+                            <button class="nav-item" data-go="profile">
+                                <span>○</span>
+                                <small>Profile</small>
+                            </button>
+
+                        </nav>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="device-caption caption-bottom">
+                <span>
+                    <b>SOLUTION</b> — CUSTOMER CARE, REIMAGINED
+                </span>
+                <span>SCROLL INSIDE TO EXPLORE ↓</span>
+            </div>
+
+            <div class="floating-label">
+
+                <span class="float-check">✓</span>
+
+                <span>
+                    <b>Clarity at every step</b>
+                    <small>From pending to resolved.</small>
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="site-footer">
+        <span>© 2026 SOLUTION EXPERIENCE LAB</span>
+        <span>CONCEPT DESIGN · FICTIONAL DEMO · NOT A BANKING SERVICE</span>
+        <span>MADE FOR BETTER MOMENTS</span>
+    </footer>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" id="modal"></div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

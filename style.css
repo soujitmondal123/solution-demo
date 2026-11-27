@@ -1,0 +1,1776 @@
+
+/* =========================================================
+   01. GLOBAL RESET & ROOT VARIABLES
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #081b35;
+    --blue: #2878f0;
+    --teal: #35c5b0;
+    --ink: #10233d;
+    --muted: #8290a3;
+    --line: #e9eef4;
+    --paper: #f7f9fc;
+}
+
+/* =========================================================
+   02. BODY & MAIN LAYOUT
+========================================================= */
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    font-family: "DM Sans", sans-serif;
+    color: var(--ink);
+}
+
+body {
+    background: #f3f6fa;
+}
+
+.editorial-shell {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 78% 43%, #e6f0fa 0, transparent 38%),
+        linear-gradient(115deg, #fbfcfe 0%, #f6f9fc 48%, #edf4fa 100%);
+    padding: 0 6.2vw;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================================
+   03. AMBIENT BACKGROUND ELEMENTS
+========================================================= */
+
+.ambient {
+    position: absolute;
+    border: 1px solid rgba(50, 105, 158, .09);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ambient-one {
+    width: 680px;
+    height: 680px;
+    right: -220px;
+    top: 80px;
+}
+
+.ambient-two {
+    width: 490px;
+    height: 490px;
+    right: -125px;
+    top: 175px;
+}
+
+/* =========================================================
+   04. WEBSITE HEADER & BRANDING
+========================================================= */
+
+.site-header {
+    height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(14, 43, 75, .1);
+    position: relative;
+    z-index: 1;
+}
+
+.wordmark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--navy);
+    text-decoration: none;
+    font: 800 13px Manrope;
+    letter-spacing: 2px;
+}
+
+.brand-mark {
+    width: 27px;
+    height: 27px;
+    background: var(--navy);
+    color: white;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font: 800 15px Manrope;
+}
+
+.header-meta {
+    font-size: 9px;
+    letter-spacing: 1.8px;
+    color: #8492a4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 4px #dff6f1;
+}
+
+.meta-divider {
+    height: 14px;
+    width: 1px;
+    background: #dce4ec;
+}
+
+/* =========================================================
+   05. HERO LAYOUT & EDITORIAL CONTENT
+========================================================= */
+
+.hero-layout {
+    flex: 1;
+    min-height: 720px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(400px, .9fr);
+    align-items: center;
+    gap: 4vw;
+    position: relative;
+    z-index: 1;
+    padding: 28px 0 34px;
+}
+
+.editorial-copy {
+    position: relative;
+    padding: 25px 0 20px;
+    max-width: 720px;
+}
+
+.eyebrow,
+.eyebrow-mini {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.1px;
+    color: #8493a6;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 26px;
+}
+
+.eyebrow-line {
+    height: 1px;
+    width: 35px;
+    background: var(--teal);
+}
+
+/* Main Heading */
+
+h1 {
+    font: 800 clamp(60px, 7.5vw, 112px)/.91 Manrope, sans-serif;
+    letter-spacing: -.085em;
+    margin: 0;
+    color: var(--navy);
+    white-space: nowrap;
+}
+
+.phone-pay {
+    display: block;
+    color: #112c50;
+}
+
+.versus {
+    display: block;
+    font: 500 italic 27px/1.35 Georgia, serif;
+    letter-spacing: 0;
+    color: #a3b2c3;
+    padding: 5px 0 3px 9px;
+}
+
+.paytm {
+    display: block;
+    color: #1889c8;
+}
+
+.study-title {
+    font: 600 clamp(20px, 2vw, 28px)/1.28 Manrope;
+    margin: 28px 0 15px;
+    letter-spacing: -.8px;
+    color: #233a57;
+}
+
+.hero-description {
+    max-width: 440px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #75859a;
+    margin: 0;
+}
+
+/* Hero Footer */
+
+.hero-rule {
+    height: 1px;
+    background: linear-gradient(90deg, #cbd7e3, transparent);
+    max-width: 470px;
+    margin: 34px 0 18px;
+}
+
+.hero-foot {
+    display: flex;
+    gap: 30px;
+}
+
+.hero-foot div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 8px;
+    letter-spacing: 1.3px;
+    color: #8290a1;
+    font-weight: 700;
+}
+
+.foot-index {
+    color: #1c8ebc;
+    font: 600 10px Manrope;
+}
+
+.vertical-note {
+    position: absolute;
+    left: -37px;
+    top: 48%;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #a9b5c2;
+}
+
+/* =========================================================
+   06. DEVICE STAGE & SMARTPHONE MOCKUP
+========================================================= */
+
+.device-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.device-caption {
+    width: min(370px, 100%);
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    letter-spacing: 1.25px;
+    color: #91a0b0;
+}
+
+.caption-top {
+    margin-bottom: 13px;
+}
+
+.caption-bottom {
+    margin-top: 15px;
+}
+
+.caption-bottom b {
+    color: #51667f;
+}
+
+.device-glow {
+    position: absolute;
+    width: 440px;
+    height: 590px;
+    background:
+        radial-gradient(
+            ellipse,
+            #d8e8f8 0%,
+            rgba(226, 239, 249, .65) 42%,
+            transparent 70%
+        );
+    filter: blur(8px);
+    z-index: -1;
+}
+
+/* Phone Frame */
+
+.phone-frame {
+    width: 316px;
+    height: 642px;
+    background: linear-gradient(
+        135deg,
+        #303c4d,
+        #0b1422 23%,
+        #182638 78%,
+        #657184
+    );
+    border-radius: 45px;
+    padding: 9px;
+    position: relative;
+    box-shadow:
+        0 35px 75px rgba(15, 39, 68, .23),
+        0 8px 18px rgba(9, 26, 49, .2),
+        inset 0 1px 2px #8b98a8;
+    z-index: 1;
+}
+
+.phone-frame:before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92px;
+    height: 19px;
+    border-radius: 0 0 13px 13px;
+    background: #0b1422;
+    z-index: 4;
+}
+
+.phone-side-button {
+    position: absolute;
+    background: #566273;
+    width: 3px;
+    border-radius: 3px;
+}
+
+.side-left {
+    height: 47px;
+    left: -3px;
+    top: 128px;
+}
+
+.side-right {
+    height: 67px;
+    right: -3px;
+    top: 160px;
+}
+
+/* Phone Screen */
+
+.phone-screen {
+    height: 100%;
+    border-radius: 37px;
+    overflow: hidden;
+    background: #f8fafc;
+    position: relative;
+}
+
+/* =========================================================
+   07. PHONE STATUS BAR
+========================================================= */
+
+.phone-status {
+    height: 29px;
+    background: #fff;
+    padding: 8px 20px 0;
+    font-size: 9px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    color: #14263d;
+    position: relative;
+    z-index: 3;
+}
+
+.status-icons {
+    letter-spacing: 1px;
+    font-size: 8px;
+}
+
+/* =========================================================
+   08. APPLICATION SHELL & APP HEADER
+========================================================= */
+
+.app-shell {
+    height: calc(100% - 29px);
+    display: flex;
+    flex-direction: column;
+    background: #f8fafc;
+}
+
+.app-topbar {
+    height: 53px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 17px;
+    background: #fff;
+    border-bottom: 1px solid #eff2f6;
+}
+
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font: 800 15px Manrope;
+    color: #122b4a;
+    letter-spacing: -.5px;
+}
+
+.app-brand-icon {
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    background: #1c76e8;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.app-brand small {
+    font: 700 7px "DM Sans";
+    letter-spacing: 1px;
+    color: #19a895;
+    background: #e5f8f4;
+    padding: 4px 5px;
+    border-radius: 4px;
+}
+
+/* App Header Actions */
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.icon-button,
+.avatar-button {
+    border: 0;
+    cursor: pointer;
+    position: relative;
+}
+
+.icon-button {
+    background: #f2f6fa;
+    border-radius: 10px;
+    width: 29px;
+    height: 29px;
+    color: #5b6f86;
+    font-size: 15px;
+}
+
+.icon-button i,
+.nav-item i {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f28b63;
+    right: 5px;
+    top: 5px;
+}
+
+.avatar-button {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e5efff;
+    color: #286dd1;
+    font-weight: 700;
+}
+
+/* =========================================================
+   09. APP VIEWPORT & PAGE SYSTEM
+========================================================= */
+
+.app-viewport {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex: 1;
+    scrollbar-width: thin;
+    scrollbar-color: #d5dfeb transparent;
+}
+
+.app-viewport::-webkit-scrollbar {
+    width: 3px;
+}
+
+.app-viewport::-webkit-scrollbar-thumb {
+    background: #d5dfeb;
+    border-radius: 4px;
+}
+
+.app-page {
+    display: none;
+    padding: 17px 16px 22px;
+    min-height: 100%;
+    animation: fadeIn .22s ease;
+}
+
+.app-page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: .4;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* =========================================================
+   10. DASHBOARD & GREETING SECTION
+========================================================= */
+
+.greeting-row h2,
+.page-heading h2 {
+    font: 800 22px/1.2 Manrope;
+    letter-spacing: -.8px;
+    margin: 5px 0 3px;
+    color: #132b49;
+}
+
+.greeting-row p,
+.page-heading p {
+    margin: 0;
+}
+
+.muted {
+    color: #8a98a9;
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+.tiny {
+    font-size: 8px;
+    letter-spacing: 1.1px;
+    font-weight: 700;
+}
+
+.wave {
+    color: #e4a44f;
+    font-size: 15px;
+}
+
+/* Dashboard Summary Cards */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin: 17px 0 21px;
+}
+
+.summary-card {
+    border-radius: 13px;
+    padding: 12px 12px 11px;
+    position: relative;
+    min-height: 105px;
+}
+
+.navy-card {
+    background: linear-gradient(135deg, #102c50, #1d4775);
+    color: #fff;
+}
+
+.mint-card {
+    background: linear-gradient(135deg, #e0f7f2, #c9f0e7);
+    color: #145f59;
+}
+
+.summary-icon {
+    position: absolute;
+    right: 11px;
+    top: 10px;
+    width: 22px;
+    height: 22px;
+    border-radius: 8px;
+    background: #ffffff20;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+}
+
+.mint-card .summary-icon {
+    background: #fff9;
+}
+
+.summary-card p {
+    font-size: 9px;
+    margin: 0 0 7px;
+    opacity: .8;
+}
+
+.summary-card strong {
+    display: block;
+    font: 800 25px Manrope;
+    line-height: 1.1;
+}
+
+.summary-card small {
+    display: block;
+    font-size: 7px;
+    margin-top: 6px;
+    opacity: .7;
+}
+
+/* =========================================================
+   11. SECTION HEADINGS & COMMON ACTIONS
+========================================================= */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin: 0 0 10px;
+}
+
+.eyebrow-mini {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin: 0 0 4px;
+    color: #94a2b2;
+}
+
+.section-heading h3,
+.ticket-form-card h3,
+.admin-panel h3 {
+    font: 800 13px Manrope;
+    margin: 0;
+    color: #1a304d;
+}
+
+.text-action {
+    border: 0;
+    background: none;
+    color: #2778df;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 4px 0;
+}
+
+/* =========================================================
+   12. TRANSACTIONS & TRANSACTION DETAILS
+========================================================= */
+
+.transaction-list {
+    display: grid;
+    gap: 8px;
+}
+
+.transaction-row {
+    border: 1px solid #edf1f5;
+    background: #fff;
+    border-radius: 11px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+}
+
+.merchant-icon {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: 10px;
+    background: #eef4ff;
+    color: #3679d6;
+    display: grid;
+    place-items: center;
+    font: 700 12px Manrope;
+}
+
+.transaction-main {
+    min-width: 0;
+    flex: 1;
+}
+
+.transaction-main b {
+    font-size: 9px;
+    display: block;
+    color: #243b58;
+}
+
+.transaction-main small {
+    display: block;
+    font-size: 7px;
+    color: #94a1b0;
+    margin-top: 3px;
+}
+
+.transaction-end {
+    text-align: right;
+}
+
+.transaction-end b {
+    font-size: 9px;
+    display: block;
+}
+
+.transaction-end small {
+    font-size: 7px;
+    color: #8c9bad;
+    display: block;
+    margin-top: 4px;
+}
+
+/* Transaction Status */
+
+.status-text {
+    font-size: 7px;
+    font-weight: 700;
+    padding: 4px 6px;
+    border-radius: 5px;
+    display: inline-block;
+    background: #fff4e8;
+    color: #c07c32;
+}
+
+.status-complete {
+    background: #e4f7f1;
+    color: #16846e;
+}
+
+.status-processing {
+    background: #edf3ff;
+    color: #4679c9;
+}
+
+/* =========================================================
+   13. FEATURE CARDS
+========================================================= */
+
+.feature-heading {
+    margin-top: 20px;
+}
+
+.feature-list {
+    display: grid;
+    gap: 7px;
+}
+
+.feature-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #edf1f5;
+    background: #fff;
+    border-radius: 11px;
+    padding: 9px 10px;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+}
+
+.feature-icon {
+    width: 31px;
+    height: 31px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+}
+
+.blue-icon {
+    background: #eaf2ff;
+    color: #327ce1;
+}
+
+.teal-icon {
+    background: #e5f8f3;
+    color: #1a9c87;
+}
+
+.violet-icon {
+    background: #f0edff;
+    color: #7766d7;
+}
+
+.feature-card span:nth-child(2) {
+    flex: 1;
+}
+
+.feature-card b {
+    font-size: 9px;
+    display: block;
+}
+
+.feature-card small {
+    display: block;
+    font-size: 7px;
+    color: #91a0b0;
+    margin-top: 3px;
+}
+
+.feature-card i {
+    font-style: normal;
+    color: #9eacbb;
+}
+
+.demo-note {
+    font-size: 7px;
+    color: #9aa7b5;
+    text-align: center;
+    letter-spacing: .3px;
+    margin: 17px 0 2px;
+}
+
+/* =========================================================
+   14. BOTTOM NAVIGATION
+========================================================= */
+
+.bottom-nav {
+    height: 58px;
+    flex: none;
+    background: #fff;
+    border-top: 1px solid #edf1f5;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 3px 4px 5px;
+}
+
+.nav-item {
+    border: 0;
+    background: none;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: #a0adbb;
+    cursor: pointer;
+    min-width: 48px;
+}
+
+.nav-item span {
+    font-size: 17px;
+    line-height: 19px;
+}
+
+.nav-item small {
+    font-size: 7px;
+    font-weight: 600;
+}
+
+.nav-item.active {
+    color: #2778e7;
+}
+
+.nav-item.active span {
+    transform: translateY(-1px);
+}
+
+.nav-item i {
+    right: 10px;
+    top: 0;
+}
+
+/* =========================================================
+   15. INNER PAGES & PAGE HEADINGS
+========================================================= */
+
+.page-heading {
+    margin: 4px 0 17px;
+}
+
+.page-heading h2 {
+    font-size: 21px;
+    margin: 5px 0;
+}
+
+/* =========================================================
+   16. SEARCH BOX
+========================================================= */
+
+.search-box {
+    height: 39px;
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+    background: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 11px;
+    margin-bottom: 13px;
+    color: #8c9bad;
+}
+
+.search-box span {
+    font-size: 20px;
+}
+
+.search-box input {
+    border: 0;
+    outline: 0;
+    flex: 1;
+    min-width: 0;
+    font: 10px "DM Sans";
+    color: #1c304b;
+}
+
+/* =========================================================
+   17. REFUND TRACKING & DETAIL PANEL
+========================================================= */
+
+.detail-panel {
+    margin-top: 12px;
+    padding: 13px;
+    background: #fff;
+    border: 1px solid #e9eef4;
+    border-radius: 12px;
+}
+
+.detail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.detail-head h3 {
+    font: 800 13px Manrope;
+    margin: 0 0 4px;
+}
+
+.detail-amount {
+    font: 800 19px Manrope;
+    color: #142d4d;
+}
+
+.detail-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.detail-meta span {
+    display: block;
+    color: #97a3b1;
+    font-size: 7px;
+    margin-bottom: 3px;
+}
+
+.detail-meta b {
+    font-size: 9px;
+}
+
+/* Refund Timeline */
+
+.timeline {
+    padding: 13px 0 2px 5px;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 15px 23px;
+    border-left: 1px solid #dce5ef;
+    margin-left: 5px;
+}
+
+.timeline-item:last-child {
+    border-left-color: transparent;
+    padding-bottom: 2px;
+}
+
+.timeline-item:before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #dce5ef;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #dce5ef;
+}
+
+.timeline-item.done:before {
+    background: #36b99f;
+    box-shadow: 0 0 0 1px #36b99f;
+}
+
+.timeline-item.current:before {
+    background: #347fe6;
+    box-shadow: 0 0 0 3px #e4efff;
+}
+
+.timeline-item b {
+    font-size: 9px;
+    display: block;
+}
+
+.timeline-item small {
+    font-size: 7px;
+    color: #94a2b1;
+    display: block;
+    margin-top: 3px;
+}
+
+/* =========================================================
+   18. NOTIFICATIONS
+========================================================= */
+
+.notification-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8px;
+    color: #8c9aaa;
+    margin-bottom: 10px;
+}
+
+.notification-card {
+    background: #fff;
+    border: 1px solid #edf1f5;
+    border-radius: 11px;
+    padding: 11px;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.notification-card.unread {
+    border-left: 3px solid #2e83e8;
+}
+
+.notification-card h4 {
+    font-size: 9px;
+    margin: 0 0 5px;
+    color: #1c3451;
+}
+
+.notification-card p {
+    font-size: 8px;
+    line-height: 1.6;
+    color: #75859a;
+    margin: 0 0 8px;
+}
+
+.notification-card small {
+    font-size: 7px;
+    color: #a0acb9;
+}
+
+.notification-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.notification-actions button {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: #2c7ce1;
+    font-size: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.unread-label {
+    position: absolute;
+    right: 10px;
+    top: 11px;
+    font-size: 7px;
+    color: #287ce5;
+}
+
+/* =========================================================
+   19. SUPPORT TICKET FORM
+========================================================= */
+
+.ticket-form-card {
+    background: #fff;
+    border: 1px solid #edf1f5;
+    border-radius: 12px;
+    padding: 13px;
+}
+
+.ticket-form-card h3 {
+    margin-bottom: 11px;
+}
+
+.ticket-form-card form,
+.ticket-form-card label {
+    display: grid;
+    gap: 6px;
+}
+
+.ticket-form-card form {
+    gap: 10px;
+}
+
+.ticket-form-card label {
+    font-size: 8px;
+    font-weight: 700;
+    color: #65768b;
+}
+
+.ticket-form-card select,
+.ticket-form-card textarea {
+    width: 100%;
+    border: 1px solid #e8edf3;
+    border-radius: 8px;
+    padding: 9px;
+    font: 9px "DM Sans";
+    color: #2c4059;
+    background: #fff;
+    outline-color: #78aaf0;
+}
+
+.ticket-form-card textarea {
+    resize: vertical;
+    min-height: 62px;
+}
+
+/* Primary Button */
+
+.primary-button {
+    border: 0;
+    background: #2679e8;
+    color: #fff;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font: 700 9px "DM Sans";
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 12px #2679e826;
+}
+
+/* =========================================================
+   20. SUPPORT TICKETS LIST
+========================================================= */
+
+.tickets-heading {
+    margin-top: 20px;
+}
+
+.ticket-card {
+    background: #fff;
+    border: 1px solid #edf1f5;
+    border-radius: 10px;
+    padding: 11px;
+    margin-bottom: 8px;
+}
+
+.ticket-card-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ticket-card h4 {
+    font-size: 9px;
+    margin: 0 0 4px;
+}
+
+.ticket-card p {
+    font-size: 7px;
+    color: #8a98a8;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.ticket-card .text-action {
+    font-size: 8px;
+}
+
+/* =========================================================
+   21. PROFILE & SETTINGS
+========================================================= */
+
+.profile-card {
+    background: linear-gradient(120deg, #102d52, #1b4d7b);
+    border-radius: 13px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #fff;
+    margin-bottom: 13px;
+}
+
+.profile-avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #ffffff24;
+    display: grid;
+    place-items: center;
+    font: 800 17px Manrope;
+}
+
+.profile-card h3 {
+    font: 800 12px Manrope;
+    margin: 0 0 4px;
+}
+
+.profile-card .muted {
+    color: #c3d3e4;
+}
+
+/* Settings List */
+
+.settings-list {
+    background: #fff;
+    border: 1px solid #edf1f5;
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.setting-row {
+    padding: 12px 11px;
+    border: 0;
+    border-bottom: 1px solid #f0f3f6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font: 8px "DM Sans";
+    color: #52647a;
+    background: #fff;
+    text-align: left;
+}
+
+.setting-row:last-child {
+    border-bottom: 0;
+}
+
+.setting-row b {
+    font-size: 8px;
+    color: #203752;
+}
+
+.setting-row input {
+    width: 100px;
+    border: 1px solid #e6edf4;
+    border-radius: 5px;
+    padding: 5px;
+    font: 8px "DM Sans";
+    text-align: right;
+}
+
+.status-pill {
+    font-size: 6px;
+    background: #e5f7f2;
+    color: #188b75;
+    border-radius: 4px;
+    padding: 3px;
+}
+
+/* =========================================================
+   22. ADMIN DASHBOARD
+========================================================= */
+
+.admin-toggle {
+    cursor: pointer;
+}
+
+.admin-panel {
+    margin-top: 11px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #dce7f1;
+    border-radius: 12px;
+}
+
+.admin-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-badge {
+    font-size: 7px;
+    letter-spacing: 1px;
+    color: #b36c24;
+    background: #fff3e3;
+    padding: 5px 7px;
+    border-radius: 5px;
+}
+
+/* Admin Tabs */
+
+.admin-tabs {
+    display: flex;
+    gap: 5px;
+    margin: 12px 0;
+}
+
+.admin-tabs button {
+    border: 1px solid #e8edf3;
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 7px;
+    color: #718197;
+    cursor: pointer;
+}
+
+.admin-tabs button.active {
+    background: #eaf2ff;
+    border-color: #d4e4ff;
+    color: #2875d8;
+}
+
+/* Admin Items */
+
+.admin-item {
+    padding: 9px 0;
+    border-top: 1px solid #edf1f5;
+}
+
+.admin-item b {
+    display: block;
+    font-size: 8px;
+}
+
+.admin-item small {
+    display: block;
+    font-size: 7px;
+    color: #8b99a8;
+    margin: 3px 0 6px;
+}
+
+/* Admin Controls */
+
+.admin-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.admin-controls select,
+.admin-controls input {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid #e6edf4;
+    border-radius: 5px;
+    padding: 6px;
+    font: 7px "DM Sans";
+}
+
+.admin-controls button {
+    border: 0;
+    background: #287be5;
+    color: #fff;
+    border-radius: 5px;
+    padding: 6px 8px;
+    font-size: 7px;
+    cursor: pointer;
+}
+
+/* Admin Reply */
+
+.admin-reply {
+    display: flex;
+    gap: 5px;
+    margin-top: 6px;
+}
+
+.admin-reply input {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid #e6edf4;
+    border-radius: 5px;
+    padding: 6px;
+    font: 7px "DM Sans";
+}
+
+.admin-reply button {
+    border: 0;
+    background: #e9f3ff;
+    color: #2878d9;
+    border-radius: 5px;
+    padding: 5px 7px;
+    font-size: 7px;
+}
+
+/* Reset Button */
+
+.reset-button {
+    width: 100%;
+    border: 1px solid #f1d9d9;
+    background: #fffafa;
+    color: #bd6666;
+    border-radius: 7px;
+    padding: 8px;
+    font: 700 8px "DM Sans";
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* =========================================================
+   23. UTILITY CLASSES
+========================================================= */
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================================
+   24. FLOATING STATUS LABEL
+========================================================= */
+
+.floating-label {
+    position: absolute;
+    right: -22px;
+    bottom: 100px;
+    background: #fff;
+    padding: 10px 13px;
+    border-radius: 11px;
+    box-shadow: 0 12px 35px #193d6220;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    z-index: 2;
+    min-width: 180px;
+}
+
+.float-check {
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: #e3f8f2;
+    color: #1b9a83;
+    display: grid;
+    place-items: center;
+}
+
+.floating-label b {
+    display: block;
+    font-size: 9px;
+    color: #243b56;
+}
+
+.floating-label small {
+    display: block;
+    font-size: 7px;
+    color: #91a0b0;
+    margin-top: 3px;
+}
+
+/* =========================================================
+   25. WEBSITE FOOTER
+========================================================= */
+
+.site-footer {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(14, 43, 75, .1);
+    font-size: 7px;
+    letter-spacing: 1.2px;
+    color: #9aa7b5;
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================================
+   26. TOAST NOTIFICATION
+========================================================= */
+
+.toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    pointer-events: none;
+    background: #102b4b;
+    color: white;
+    border-radius: 9px;
+    padding: 11px 16px;
+    font-size: 11px;
+    box-shadow: 0 10px 30px #0b254533;
+    transition: .25s;
+    z-index: 20;
+    max-width: 90vw;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* =========================================================
+   27. MODAL / POPUP
+========================================================= */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: #071a30a8;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.modal {
+    width: min(420px, 100%);
+    max-height: 80vh;
+    overflow: auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 25px 80px #00152c55;
+}
+
+.modal h3 {
+    font: 800 16px Manrope;
+    margin: 0 0 6px;
+}
+
+.modal p {
+    font-size: 10px;
+    line-height: 1.7;
+    color: #718197;
+}
+
+.modal .modal-close {
+    float: right;
+    border: 0;
+    background: #f1f4f8;
+    border-radius: 7px;
+    padding: 5px 9px;
+    cursor: pointer;
+}
+
+/* Modal Activity */
+
+.modal-activity {
+    border-left: 1px solid #dce5ef;
+    padding: 0 0 12px 13px;
+    margin-left: 5px;
+    font-size: 9px;
+}
+
+.modal-activity b {
+    display: block;
+}
+
+.modal-activity small {
+    color: #91a0b0;
+}
+
+.modal-reply {
+    background: #f3f7fb;
+    padding: 9px;
+    border-radius: 8px;
+    margin: 7px 0;
+    font-size: 9px;
+}
+
+.modal-reply small {
+    display: block;
+    color: #8b99a8;
+    margin-top: 4px;
+}
+
+/* =========================================================
+   28. TABLET RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    .editorial-shell {
+        padding: 0 4vw;
+    }
+
+    .hero-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(340px, .8fr);
+        gap: 2vw;
+    }
+
+    h1 {
+        font-size: clamp(58px, 7vw, 85px);
+    }
+
+    .floating-label {
+        right: -8px;
+    }
+
+    .vertical-note {
+        left: -24px;
+    }
+}
+
+/* =========================================================
+   29. MOBILE RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 760px) {
+
+    body {
+        background: #f8fafc;
+    }
+
+    .editorial-shell {
+        padding: 0;
+        display: block;
+        min-height: 100vh;
+        background: #f8fafc;
+    }
+
+    .site-header,
+    .editorial-copy,
+    .site-footer,
+    .device-caption,
+    .floating-label,
+    .ambient {
+        display: none;
+    }
+
+    .hero-layout {
+        display: block;
+        min-height: 100vh;
+        padding: 0;
+        margin: 0;
+    }
+
+    .device-stage {
+        display: block;
+        width: 100%;
+        height: 100vh;
+    }
+
+    .device-glow,
+    .phone-side-button {
+        display: none;
+    }
+
+    .phone-frame {
+        width: 100%;
+        height: 100dvh;
+        min-height: 600px;
+        border-radius: 0;
+        padding: 0;
+        background: #f8fafc;
+        box-shadow: none;
+    }
+
+    .phone-screen {
+        border-radius: 0;
+    }
+
+    .phone-screen:before {
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 92px;
+        height: 20px;
+        background: #111a28;
+        border-radius: 0 0 13px 13px;
+        z-index: 5;
+    }
+
+    .phone-status {
+        height: 31px;
+        padding: 9px 22px 0;
+    }
+
+    .app-shell {
+        height: calc(100% - 31px);
+    }
+
+    .app-topbar {
+        height: 56px;
+        padding: 0 19px;
+    }
+
+    .app-viewport {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .app-page {
+        padding: 19px 18px 24px;
+    }
+
+    .bottom-nav {
+        height: 65px;
+        padding-bottom: max(7px, env(safe-area-inset-bottom));
+    }
+
+    .nav-item span {
+        font-size: 19px;
+    }
+
+    .nav-item small {
+        font-size: 8px;
+    }
+
+    .summary-card {
+        min-height: 112px;
+    }
+
+    .summary-card p {
+        font-size: 10px;
+    }
+
+    .summary-card strong {
+        font-size: 27px;
+    }
+
+    .feature-card {
+        padding: 11px;
+    }
+
+    .feature-card b {
+        font-size: 10px;
+    }
+
+    .feature-card small {
+        font-size: 8px;
+    }
+
+    .site-footer {
+        display: none;
+    }
+}
+
+/* =========================================================
+   30. SHORT DESKTOP SCREEN RESPONSIVE DESIGN
+========================================================= */
+
+@media (min-width: 761px) and (max-height: 800px) {
+
+    .hero-layout {
+        min-height: 650px;
+    }
+
+    .phone-frame {
+        transform: scale(.91);
+        transform-origin: center;
+    }
+
+    .device-caption {
+        width: 340px;
+    }
+
+    .floating-label {
+        bottom: 72px;
+    }
+}
